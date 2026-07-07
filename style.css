@@ -1,0 +1,268 @@
+body {
+  font-family: "Pixelify Sans", sans-serif;
+  background: #ffffff;
+  margin: 0;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.mood-container {
+  background: #fef1ec;
+  border: 3px solid #a48c81; /* dark brown outline */
+  border-radius: 20px;
+  padding: 1.5rem;
+  text-align: center;
+  width: 100%;
+  max-width: 500px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.05);
+  box-sizing: border-box;
+}
+
+h1 {
+  font-size: 1.5rem;
+  margin: 0 0 1rem 0; /* removes top margin, keeps bottom */
+  color: #3b2f2f; /* dark brown */
+}
+
+.bears {
+  display: flex;
+  justify-content: space-around; /* was space-between */
+  margin-top: 0.8rem;
+  padding: 0 1rem;
+  gap: 0.5rem; /* reduced from 1.5rem */
+}
+
+.bear-card {
+  font-size: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sprite {
+  width: 60px; /* was 40px */
+  height: 60px;
+  margin-bottom: 0.1rem;
+}
+
+.hover-note {
+  width: 50px;
+  height: 50px;
+}
+
+.bear {
+  width: 120px;
+  height: 120px;
+  transition: transform 0.3s ease;
+}
+
+.bear-card p {
+  margin-top: 0.5rem;
+  font-weight: bold;
+  font-size: 20px;
+  color: #3b2f2f;
+}
+
+.bear-card:hover .bear {
+  transform: translateY(-4px);
+}
+.now-playing {
+  margin-top: 1rem;
+  background: #a2b9c9;
+  border: 2px solid #6f7c88;
+  padding: 0.7rem 1rem;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #fff6ec;
+  padding: 0.8rem;
+  gap: 0.3rem;
+  box-shadow: inset 0 0 0 2px #e4d1b0;
+  width: 100%;
+  box-sizing: border-box;
+  flex-wrap: nowrap;
+}
+
+.track-info {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-grow: 1;
+  overflow: hidden;
+}
+
+.scroll-container {
+  overflow: hidden;
+  flex: 1;
+}
+.track-title {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  overflow: hidden;
+  white-space: normal;
+}
+
+.label {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.track-name {
+  display: inline-block;
+  white-space: nowrap;
+  min-width: 100%;
+  animation: scrollText 12s linear infinite;
+}
+
+.site-footer {
+  margin-top: auto;
+  padding: 1rem 0;
+  text-align: center;
+  font-size: 0.75rem;
+  color: #b38c8c; /* soft muted pink-brown */
+  font-family: "Pixelify Sans", sans-serif;
+}
+.coded-by {
+  margin: 0;
+  font-weight: bold;
+}
+.footer-tagline {
+  margin: 0.2rem 0 0;
+  font-style: italic;
+  opacity: 0.6;
+  font-weight: normal;
+}
+
+@keyframes scrollText {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+.live-tag {
+  font-size: 0.75rem;
+  opacity: 0.8;
+  color: #ffd7aa;
+  font-weight: bold;
+  letter-spacing: 1px;
+  flex-shrink: 0;
+}
+
+.play-btn {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  color: #fff1e2;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.player-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.1rem;
+}
+
+.player-controls button {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  color: #fff1e2;
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.notion-wrapper {
+  width: 100%;
+  max-width: 100%;
+  padding: 0.5rem;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+}
+
+button:active,
+button:focus {
+  background-color: #e4d1b0 !important; /* soft neutral beige */
+  outline: none;
+  box-shadow: none;
+  border-radius: 50%; /* makes the button fully round */
+}
+
+@media (max-width: 500px) {
+  .bear {
+    width: 72px;
+    height: 72px;
+  }
+
+  .sprite,
+  .hover-note {
+    width: 40px;
+    height: 40px;
+  }
+
+  .now-playing {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 1.2rem;
+    padding: 1.2rem;
+  }
+
+  .play-btn {
+    font-size: 1.5rem;
+  }
+
+  .track-info {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+    width: 100%;
+  }
+
+  .label {
+    text-align: center;
+    width: 100%;
+    font-size: 1rem; /* slightly larger than before */
+  }
+
+  .track-title {
+    font-size: 0.9rem;
+    justify-content: center;
+  }
+
+  .player-controls button {
+    width: 36px;
+    height: 36px;
+    font-size: 1rem;
+    padding: 0.2rem;
+  }
+
+  .player-controls button {
+    font-size: 1rem;
+    padding: 0.2rem;
+  }
+
+  .mood-container {
+    max-width: 100%;
+    padding: 1rem;
+    border-width: 2px;
+    transform: scale(0.94);
+    transform-origin: top center;
+  }
+}
